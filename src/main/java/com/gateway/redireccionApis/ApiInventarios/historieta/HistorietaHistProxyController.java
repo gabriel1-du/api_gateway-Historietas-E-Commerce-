@@ -36,17 +36,16 @@ public class HistorietaHistProxyController {
     @RequestMapping(value = {"", "/**"}, method = RequestMethod.GET)
     public ResponseEntity<?> proxyHistorietaPublic(HttpServletRequest request,
                                                      @RequestHeader HttpHeaders headers) {
-        return handleProxy(request, null, headers);
+        return handleProxy(request, headers);
     }
 
     @RequestMapping(value = {"", "/**"}, method = {RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE})
     public ResponseEntity<?> proxyHistorietaSecure(HttpServletRequest request,
-                                                    @RequestBody(required = false) byte[] body,
                                                     @RequestHeader HttpHeaders headers) {
-        return handleProxy(request, body, headers);
+        return handleProxy(request, headers);
     }
 
-    private ResponseEntity<?> handleProxy(HttpServletRequest request, byte[] body, HttpHeaders headers) {
+    private ResponseEntity<?> handleProxy(HttpServletRequest request, HttpHeaders headers) {
         String originalPath = request.getRequestURI().replace("/api/proxy/historietaApi", "");
         String queryString = request.getQueryString();
 
@@ -85,6 +84,15 @@ public class HistorietaHistProxyController {
                 cleanHeaders.put(key, value);
             }
         });
+
+        byte[] body;
+        try {
+            body = request.getInputStream().readAllBytes();
+        } catch (Exception e) {
+            return ResponseEntity.status(500)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body("{\"error\": \"No se pudo leer el body de la solicitud\", \"detalle\": \"" + e.getMessage() + "\"}");
+        }
         HttpEntity<byte[]> entity = new HttpEntity<>(body, cleanHeaders);
 
         try {
