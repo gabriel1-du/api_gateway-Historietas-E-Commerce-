@@ -1,11 +1,14 @@
 cd ~/api_gateway-Historietas-E-Commerce-
 
-# El gateway usa .env (no .env.prod). Ya existe en el repo; si falta, crealo:
-#   SERVER_PORT=8888
-#   USUARIOS_API_URL=http://<host>:8080   (o dejala comentada para usar el default)
-#   INVENTARIO_API_URL=...
-#   COMPRAS_API_URL=...
-#   TRANSPORTE_API_URL=...
+# El gateway usa .env (no .env.prod). Si falta, copiá la plantilla:
+#   cp .env.example .env
+#
+# Host y puerto se configuran por separado (URL SIN puerto ni barra final):
+#   API_USUARIOS_URL=http://3.95.68.212
+#   API_USUARIOS_PORT=8080
+#   API_INVENTARIO_URL=http://44.221.145.157
+#   API_INVENTARIO_PORT=8083
+# Si se omiten, el gateway usa localhost y el puerto por defecto.
 nano .env
 
 bash -n deploy.sh

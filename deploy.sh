@@ -108,9 +108,10 @@ if [[ ! -f "${ENV_FILE}" ]]; then
 fi
 
 # El gateway ya no tiene base de datos: solo se valida que .env exista y sirva al compose.
-if grep -Eq '^(USUARIOS_API_URL|INVENTARIO_API_URL|COMPRAS_API_URL|TRANSPORTE_API_URL)=$' "${ENV_FILE}"; then
-  log "ADVERTENCIA: hay URL de microservicio vacía; una variable vacía NO aplica el default."
-  log "Comentálala o poné un valor completo (http://host:puerto)."
+# Las URLs ahora se arman con API_<SERVICIO>_URL + API_<SERVICIO>_PORT.
+if grep -Eq '^(API_USUARIOS_URL|API_USUARIOS_PORT|API_INVENTARIO_URL|API_INVENTARIO_PORT|API_COMPRAS_URL|API_COMPRAS_PORT|API_TRANSPORTE_URL|API_TRANSPORTE_PORT)=$' "${ENV_FILE}"; then
+  log "ADVERTENCIA: hay URL/puerto de microservicio vacío; se aplicará el default (localhost)."
+  log "Mejor dejá la variable comentada o poné un valor completo (URL sin puerto + PORT)."
 fi
 
 # Validación real del compose (interpola .env y comprueba la sintaxis)

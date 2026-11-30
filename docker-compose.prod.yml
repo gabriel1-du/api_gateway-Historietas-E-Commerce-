@@ -14,7 +14,8 @@ services:
     environment:
       SERVER_PORT: 8888
 
-      # Las URLs de microservicios NO se fijan aqui: se usan los defaults de
-      # application.properties o los valores (comentados) del .env.
+      # Las URLs de microservicios NO se fijan aqui: se arman en
+      # application.properties con API_<SERVICIO>_URL + API_<SERVICIO>_PORT
+      # del .env, o se usan los defaults de localhost.
 
     restart: unless-stopped

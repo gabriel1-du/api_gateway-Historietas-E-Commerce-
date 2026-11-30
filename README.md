@@ -171,6 +171,15 @@ Cliente → Gateway (localhost:8888/api/proxy/regionesApi)
 | Compras | `microservicios.compras.url` | 8081 | boletas, carritos, historialCompras, listaDeseos, mediosPago, productoCart, productoListaDeseos |
 | Transporte | `microservicios.transporte.url` | 8084 | empresaTransporte, pedidos, transportistas |
 
+En el `.env` (copia `.env.example` como plantilla) el host y el puerto se configuran por separado:
+
+```properties
+API_USUARIOS_URL=http://3.95.68.212   # host, SIN puerto ni barra final
+API_USUARIOS_PORT=8080
+```
+
+El gateway arma `http://3.95.68.212:8080` y luego agrega las rutas `/api/...` de la tabla anterior. Si las variables se omiten (o están vacías), usa `localhost` y el puerto por defecto de la tabla.
+
 ---
 
 ## Tabla de Permisos
